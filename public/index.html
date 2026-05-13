@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos de Backend y API REST</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Fundamentos de <span>Backend y APIs</span></h1>
+            <p>Guía interactiva de conceptos y ejercicio práctico.</p>
+        </header>
+
+        <div class="grid">
+            <section class="card">
+                <div class="icon">📦</div>
+                <h2>Gestores de Paquetes</h2>
+                <p>Un <strong>gestor de paquetes</strong> automatiza la instalación, actualización y gestión de bibliotecas de software de terceros.</p>
+                <ul>
+                    <li><strong>npm</strong>: (Node Package Manager) Es el gestor por defecto de Node.js, tiene el ecosistema más grande del mundo.</li>
+                    <li><strong>Yarn</strong>: Creado por Facebook como alternativa rápida y segura. Hoy en día ambos ofrecen rendimiento similar.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <div class="icon">🌐</div>
+                <h2>¿Qué es una API RESTful?</h2>
+                <p>Una <strong>API</strong> (Interfaz de Programación de Aplicaciones) permite que dos sistemas se comuniquen.</p>
+                <p>Se considera <strong>RESTful</strong> cuando sigue los principios de la arquitectura REST: uso correcto de verbos HTTP (GET, POST, PUT, DELETE), estructura basada en recursos (URIs) y ser <em>stateless</em> (sin estado en el servidor).</p>
+            </section>
+
+            <section class="card">
+                <div class="icon">🔄</div>
+                <h2>Estructura: Solicitud y Respuesta</h2>
+                <div class="sub-card">
+                    <h3>Solicitud (Request)</h3>
+                    <p>Contiene un <strong>Método HTTP</strong> (acción), la <strong>URL</strong> (recurso), <strong>Headers</strong> (metadatos) y el <strong>Body</strong> (datos a enviar).</p>
+                </div>
+                <div class="sub-card mt-2">
+                    <h3>Respuesta (Response)</h3>
+                    <p>Contiene un <strong>Status Code</strong> (ej. 200 OK, 404 No encontrado), <strong>Headers</strong> y el <strong>Body</strong> (generalmente datos en JSON).</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="icon">🛡️</div>
+                <h2>Middleware</h2>
+                <p>Es una función que se ejecuta <strong>en el medio</strong> del ciclo de solicitud-respuesta.</p>
+                <p>Intercepta las peticiones antes de llegar al endpoint final. Se usa para validación de seguridad, autenticación, logs de tráfico, o para parsear datos (ej. JSON body).</p>
+            </section>
+
+            <section class="card">
+                <div class="icon">🌍</div>
+                <h2>CORS en Express</h2>
+                <p><strong>CORS</strong> (Cross-Origin Resource Sharing) es una medida de seguridad del navegador.</p>
+                <p>Por defecto, bloquea peticiones a dominios distintos. En Express, al usar el middleware <code>cors()</code>, añadimos cabeceras HTTP que permiten a nuestro frontend consumir la API sin bloqueos de seguridad.</p>
+            </section>
+
+            <section class="card interactive-card span-2">
+                <div class="icon">🚀</div>
+                <h2>Ejercicio Práctico: Consumir API</h2>
+                <p>Esta sección interactúa con nuestro backend Express local. Envía solicitudes y observa las respuestas.</p>
+                
+                <div class="app-interface">
+                    <div class="form-group">
+                        <input type="text" id="taskInput" placeholder="Escribe una nueva tarea...">
+                        <button id="addBtn" class="btn primary">Crear con POST</button>
+                    </div>
+                    
+                    <button id="getBtn" class="btn secondary">Obtener Tareas (GET)</button>
+                    
+                    <div class="results">
+                        <h3>Tareas en la base de datos:</h3>
+                        <ul id="taskList">
+                            <li class="empty-msg">No hay tareas aún. Usa GET para cargar o POST para añadir.</li>
+                        </ul>
+                    </div>
+
+                    <div class="console">
+                        <h3>Terminal de Respuestas (Network)</h3>
+                        <pre id="consoleOutput">Esperando solicitudes...</pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
